@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tortured Phrase Detector - Test Page</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .test-case { border-left: 5px solid #ccc; padding-left: 20px; margin-bottom: 30px; }
+        h2 { color: #333; }
+        code { background: #eee; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <h1>Tortured Phrase Detector Test Page</h1>
+    <p>This page contains several "tortured phrases" to verify the extension works correctly.</p>
+
+    <div class="test-case">
+        <h2>Computer Science</h2>
+        <p>The researchers used <strong>counterfeit consciousness</strong> to analyze the data.</p>
+        <p>The system relies on <strong>profound neural organization</strong> for pattern recognition.</p>
+        <p>Handling <strong>colossal information</strong> requires high-performance computing.</p>
+    </div>
+
+    <div class="test-case">
+        <h2>Biology & Medicine</h2>
+        <p>New treatments for <strong>bosom peril</strong> are being developed.</p>
+        <p>Chronic <strong>kidney disappointment</strong> is a serious condition.</p>
+        <p>The study observed <strong>minuscule life forms</strong> under a microscope.</p>
+    </div>
+
+    <div class="test-case">
+        <h2>Physics & Engineering</h2>
+        <p>The <strong>motor vitality</strong> was measured in joules.</p>
+        <p>The sensor detected a low <strong>motion to clamor</strong> ratio.</p>
+        <p>Using <strong>alluring resonation</strong> imaging, we scanned the sample.</p>
+    </div>
+
+    <div class="test-case">
+        <h2>Exclusions (Should NOT be highlighted)</h2>
+        <p>Code block: <code>const counterfeitConsciousness = true;</code></p>
+        <p>Textarea: <textarea>Don't highlight colossal information here.</textarea></p>
+        <p>Input: <input type="text" value="Haze figuring"></p>
+    </div>
+
+    <div id="dynamic-content"></div>
+    <button onclick="addDynamicContent()">Add Dynamic Content</button>
+
+    <script>
+        function addDynamicContent() {
+            const div = document.getElementById('dynamic-content');
+            const p = document.createElement('p');
+            p.innerHTML = 'Dynamic content: <strong>Fluffy rationale</strong> and <strong>Irregular woodland</strong>.';
+            div.appendChild(p);
+        }
+    </script>
+</body>
+</html>
