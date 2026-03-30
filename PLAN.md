@@ -14,24 +14,25 @@
 ## 3. Development Phases
 
 ### Phase 1: Setup & Dictionary Compilation
-* Initialize standard Manifest V3 boilerplate.
-* Gather a baseline dataset of tortured phrases (e.g., utilizing open-source lists from researchers who track this phenomenon).
-* Structure the data for fast, efficient text matching (accounting for case insensitivity and pluralization).
+* [x] Initialize standard Manifest V3 boilerplate.
+* [x] Gather a baseline dataset of tortured phrases.
+* [x] Structure the data for fast, efficient text matching.
 
 ### Phase 2: Safe DOM Traversal & Highlighting
-* Implement a `TreeWalker` or similar recursive text-node search in `content.js`.
-* **Constraint:** Skip non-visible or interactive elements (`<script>`, `<style>`, `<textarea>`, `<input>`, `<code>`).
-* **Implementation:** When a match is found, safely split the text node and wrap the phrase in a `<span class="tortured-highlight">`.
-* Inject a lightweight CSS file into the page to handle the styling of the `.tortured-highlight` class (e.g., a distinct yellow background and an underline).
+* [x] Implement a `TreeWalker` or similar recursive text-node search in `content.js`.
+* [x] **Constraint:** Skip non-visible or interactive elements (`<script>`, `<style>`, `<textarea>`, `<input>`, `<code>`).
+* [x] **Implementation:** When a match is found, safely split the text node and wrap the phrase in a `<span class="tortured-highlight">`.
+* [x] Inject a lightweight CSS file into the page to handle the styling of the `.tortured-highlight` class.
 
 ### Phase 3: User Interface & Communication
-* Build the popup interface with a simple toggle switch (On/Off).
-* Establish message passing between `popup.js`, `background.js`, and `content.js` so toggling the switch immediately updates the active tab.
-* Add an event listener to update the extension's icon badge with the number of detected phrases on the current page.
+* [x] Build the popup interface with a simple toggle switch (On/Off).
+* [x] Establish message passing between `popup.js`, `background.js`, and `content.js` so toggling the switch immediately updates the active tab.
+* [x] Add an event listener to update the extension's icon badge with the number of detected phrases on the current page.
 
 ### Phase 4: Optimization & Polish
-* **Debouncing:** Ensure the DOM scanner runs efficiently, especially on long, heavily formatted academic papers. Consider `MutationObserver` to scan newly loaded content (like infinite scrolling) without re-scanning the whole page.
-* Add tooltips on hover to the highlighted words, showing the user the likely "standard" phrase.
+* [x] **Debouncing:** Ensure the DOM scanner runs efficiently.
+* [x] **MutationObserver:** Scan newly loaded content.
+* [x] Add tooltips on hover to the highlighted words.
 
 ## 4. Future Enhancements (v2.0)
 * **User Reporting:** Allow users to highlight suspicious text, right-click, and submit it to improve the dictionary.
