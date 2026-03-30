@@ -35,6 +35,6 @@
 * [x] Add tooltips on hover to the highlighted words.
 
 ## 4. Future Enhancements (v2.0)
-* **User Reporting:** Allow users to highlight suspicious text, right-click, and submit it to improve the dictionary.
-* **Fuzzy Matching:** Implement algorithms like Levenshtein distance to catch slight variations of known tortured phrases.
+* [x] **User Reporting:** Allow users to highlight suspicious text, right-click, and submit it to improve the dictionary.
+* [x] **Fuzzy Matching:** Implement algorithms like Levenshtein distance to catch slight variations of known tortured phrases.
 * **Cloud Sync:** Fetch dictionary updates from a remote server so the extension doesn't need a full version update just to add new phrases.
