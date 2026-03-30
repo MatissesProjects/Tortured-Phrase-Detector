@@ -14,7 +14,20 @@
         <span class="slider round"></span>
       </label>
     </div>
+    <div class="toggle-container">
+      <span>Fuzzy Matching</span>
+      <label class="switch">
+        <input type="checkbox" id="fuzzy-toggle">
+        <span class="slider round"></span>
+      </label>
+    </div>
     <div id="status">Scanning enabled.</div>
+    <hr>
+    <div class="reports-container">
+      <h2>Reported Phrases</h2>
+      <ul id="reported-list"></ul>
+      <button id="clear-reports">Clear Reports</button>
+    </div>
   </div>
   <script src="popup.js"></script>
 </body>

@@ -5,6 +5,11 @@
   position: relative;
 }
 
+.tortured-highlight.fuzzy {
+  background-color: rgba(255, 165, 0, 0.3);
+  border-bottom: 2px wavy orange;
+}
+
 .tortured-highlight:hover::after {
   content: attr(title);
   position: absolute;
