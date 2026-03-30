@@ -1,0 +1,22 @@
+.tortured-highlight {
+  background-color: rgba(255, 242, 0, 0.3);
+  border-bottom: 2px wavy red;
+  cursor: help;
+  position: relative;
+}
+
+.tortured-highlight:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  z-index: 10000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}

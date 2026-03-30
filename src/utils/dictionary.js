@@ -1,0 +1,23 @@
+const torturedPhrases = {
+  "Counterfeit consciousness": "Artificial intelligence",
+  "Profound neural organization": "Deep neural network / Deep learning",
+  "Colossal information": "Big data",
+  "Bosom peril": "Breast cancer",
+  "Haze figuring": "Cloud computing",
+  "Motion to clamor": "Signal to noise",
+  "Motor vitality": "Kinetic energy",
+  "Nervous organization": "Neural network",
+  "Banner preparing": "Signal processing",
+  "Fluffy rationale": "Fuzzy logic",
+  "Kidney disappointment": "Renal failure",
+  "Shrewd devices": "Smart devices",
+  "Subterranean insect province": "Ant colony",
+  "Irregular woodland": "Random forest",
+  "Gullible Bayes": "Naive Bayes",
+  "Straight expectation": "Linear prediction",
+  "Minuscule life forms": "Bacteria",
+  "Destructiveness parts": "Virulence factors",
+  "Alluring resonation": "Magnetic resonance",
+  "Dim issue": "Grey matter",
+  "Mentality heart imbuement": "Brain Heart Infusion (medium)"
+};
