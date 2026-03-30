@@ -1,9 +1,15 @@
 (function() {
   const HIGHLIGHT_CLASS = 'tortured-highlight';
 
+  let lastCount = 0;
+
   function scanAndHighlight() {
     chrome.storage.local.get(['enabled'], (result) => {
-      if (result.enabled === false) return;
+      if (result.enabled === false) {
+        lastCount = 0;
+        chrome.runtime.sendMessage({ action: 'updateBadge', count: 0 });
+        return;
+      }
 
       const walker = document.createTreeWalker(
         document.body,
@@ -32,6 +38,7 @@
         nodes.push(node);
       }
 
+      let totalMatches = 0;
       nodes.forEach(textNode => {
         let text = textNode.nodeValue;
         let modified = false;
@@ -46,6 +53,7 @@
         let match;
         while ((match = pattern.exec(text)) !== null) {
           modified = true;
+          totalMatches++;
           // Add text before match
           fragment.appendChild(document.createTextNode(text.substring(lastIndex, match.index)));
 
@@ -69,11 +77,21 @@
           textNode.parentNode.replaceChild(fragment, textNode);
         }
       });
+
+      // Send the total count to the background worker
+      lastCount = totalMatches;
+      chrome.runtime.sendMessage({ action: 'updateBadge', count: totalMatches });
     });
   }
 
   function escapeRegExp(string) {
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  let scanTimeout;
+  function debouncedScan() {
+    clearTimeout(scanTimeout);
+    scanTimeout = setTimeout(scanAndHighlight, 500);
   }
 
   // Run on load
@@ -83,6 +101,32 @@
     window.addEventListener('load', scanAndHighlight);
   }
 
+  // Set up MutationObserver
+  const observer = new MutationObserver((mutations) => {
+    let shouldScan = false;
+    for (const mutation of mutations) {
+      if (mutation.addedNodes.length > 0) {
+        // Check if added nodes are not our own highlights
+        const addedTextNodes = Array.from(mutation.addedNodes).some(node => 
+          node.nodeType === Node.TEXT_NODE || 
+          (node.nodeType === Node.ELEMENT_NODE && !node.classList.contains(HIGHLIGHT_CLASS))
+        );
+        if (addedTextNodes) {
+          shouldScan = true;
+          break;
+        }
+      }
+    }
+    if (shouldScan) {
+      debouncedScan();
+    }
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
   // Listen for messages from popup to re-scan or clear
   chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     if (request.action === 'toggle') {
@@ -91,6 +135,8 @@
       } else {
         location.reload(); // Simplest way to clear highlights for now
       }
+    } else if (request.action === 'getCount') {
+      sendResponse({ count: lastCount });
     }
   });
 })();
