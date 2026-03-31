@@ -13,6 +13,9 @@
 
       const fuzzyEnabled = result.fuzzyMatching === true;
 
+      // Temporary disconnect to avoid observer triggering itself
+      if (observer) observer.disconnect();
+
       const walker = document.createTreeWalker(
         document.body,
         NodeFilter.SHOW_TEXT,
@@ -43,6 +46,8 @@
       let totalMatches = 0;
       nodes.forEach(textNode => {
         let text = textNode.nodeValue;
+        if (!text) return;
+        
         let modified = false;
         const fragment = document.createDocumentFragment();
         let lastIndex = 0;
@@ -72,39 +77,49 @@
         // Fuzzy Matching (experimental)
         if (fuzzyEnabled) {
           const remainingText = text.substring(lastIndex);
-          const words = remainingText.split(/(\s+)/);
-          let currentPos = 0;
+          const wordsWithSpaces = remainingText.split(/(\s+)/);
+          let currentPosInRemaining = 0;
+          let fuzzyMatchFoundInNode = false;
 
-          for (let i = 0; i < words.length; i++) {
-            // Check 1 to 4 word phrases for fuzzy matches
-            for (let len = 1; len <= 7; len += 2) { // 1, 3, 5, 7 to account for spaces
-              if (i + len > words.length) break;
+          for (let i = 0; i < wordsWithSpaces.length; i++) {
+            // Check 1 to 4 word phrases (accounting for separators)
+            for (let len = 1; len <= 7; len += 2) {
+              if (i + len > wordsWithSpaces.length) break;
               
-              const candidate = words.slice(i, i + len).join('');
-              if (candidate.length < 5) continue; // Too short for fuzzy matching
+              const candidate = wordsWithSpaces.slice(i, i + len).join('');
+              if (candidate.length < 5) continue;
 
+              let bestTarget = null;
               for (const target of phrases) {
+                // If it's already an exact match, the regex should have caught it
+                // isFuzzyMatch is true if distance <= 2
                 if (isFuzzyMatch(candidate, target, 2) && !phrases.some(p => candidate.toLowerCase() === p.toLowerCase())) {
-                  modified = true;
-                  totalMatches++;
-                  
-                  // Add text before this fuzzy match
-                  fragment.appendChild(document.createTextNode(remainingText.substring(0, currentPos)));
-                  
-                  const span = document.createElement('span');
-                  span.className = HIGHLIGHT_CLASS + ' fuzzy';
-                  span.textContent = candidate;
-                  span.title = `Fuzzy Match: ${torturedPhrases[target]}`;
-                  fragment.appendChild(span);
-                  
-                  // Skip these words
-                  const consumedLength = candidate.length;
-                  // This is a bit complex to skip correctly in the outer loop...
-                  // For simplicity in this prototype, we'll just handle one fuzzy match per node or similar
+                  bestTarget = target;
+                  break; 
                 }
               }
+
+              if (bestTarget) {
+                modified = true;
+                totalMatches++;
+                
+                // Add text between lastIndex and start of this fuzzy match
+                fragment.appendChild(document.createTextNode(remainingText.substring(lastIndex - (text.length - remainingText.length), currentPosInRemaining)));
+                
+                const span = document.createElement('span');
+                span.className = HIGHLIGHT_CLASS + ' fuzzy';
+                span.textContent = candidate;
+                span.title = `Fuzzy Match: ${torturedPhrases[bestTarget]}`;
+                fragment.appendChild(span);
+                
+                lastIndex += currentPosInRemaining + candidate.length;
+                // Move outer loop index
+                i += len - 1; 
+                currentPosInRemaining += candidate.length - wordsWithSpaces[i].length; // adjustment
+                fuzzyMatchFoundInNode = true;
+                break;
+              }
             }
-            currentPos += words[i].length;
           }
         }
 
@@ -117,6 +132,9 @@
       // Send the total count to the background worker
       lastCount = totalMatches;
       chrome.runtime.sendMessage({ action: 'updateBadge', count: totalMatches });
+
+      // Reconnect observer
+      if (observer) observer.observe(document.body, { childList: true, subtree: true });
     });
   }
 

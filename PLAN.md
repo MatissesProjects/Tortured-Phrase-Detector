@@ -32,6 +32,7 @@
 ### Phase 4: Optimization & Polish
 * [x] **Debouncing:** Ensure the DOM scanner runs efficiently.
 * [x] **MutationObserver:** Scan newly loaded content.
+* [x] **Bug Fix:** Prevent infinite loop and duplication in fuzzy matching.
 * [x] Add tooltips on hover to the highlighted words.
 
 ## 4. Future Enhancements (v2.0)
